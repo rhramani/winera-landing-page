@@ -221,26 +221,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Form Submit Handler
+  // Form Submit Handler (Redirect to WhatsApp)
   if (leadForm) {
     leadForm.addEventListener('submit', (e) => {
       e.preventDefault();
       
-      const submitBtn = leadForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = 'Submitting...';
-      submitBtn.disabled = true;
+      const nameInput = document.getElementById('leadName');
+      const whatsappInput = document.getElementById('leadWhatsapp');
+      const cityInput = document.getElementById('leadCity');
 
-      // Simulate API submit delay
-      setTimeout(() => {
-        leadForm.style.display = 'none';
-        if (formSuccessMsg) {
-          formSuccessMsg.style.display = 'block';
-        }
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-        leadForm.reset();
-      }, 1000);
+      const name = nameInput ? nameInput.value.trim() : '';
+      const whatsapp = whatsappInput ? whatsappInput.value.trim() : '';
+      const city = cityInput ? cityInput.value.trim() : '';
+
+      const targetNumber = '919157873576';
+      
+      let message = `Hello Winera International,\n\nI would like to book a Free Consultation.\n\n*Name:* ${name}\n*WhatsApp Number:* ${whatsapp}`;
+      if (city) {
+        message += `\n*City:* ${city}`;
+      }
+
+      const whatsappUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
+
+      // Open WhatsApp in a new tab
+      window.open(whatsappUrl, '_blank');
+
+      // Reset form and close modal
+      leadForm.reset();
+      closeModal();
     });
   }
 
@@ -255,10 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (testimonialPages.length > 0) {
     let currentPage = 0;
     const total = testimonialPages.length;
-
-    // Arrow SVG paths
-    const leftSVGPath  = 'M9 2L4 7L9 12';
-    const rightSVGPath = 'M5 2L10 7L5 12';
 
     const setArrowColors = (activeDirection) => {
       // 'right' = right arrow blue, left grey
@@ -304,6 +308,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initial state: right arrow is blue by default
     if (nextArrow) nextArrow.classList.add('arrow-active');
+
+    // Touch swipe for testimonial slider
+    const testimonialSlider = document.querySelector('.testimonial-slider-wrapper');
+    if (testimonialSlider) {
+      let tStartX = 0;
+      testimonialSlider.addEventListener('touchstart', e => {
+        tStartX = e.touches[0].clientX;
+      }, { passive: true });
+      testimonialSlider.addEventListener('touchend', e => {
+        const diff = tStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) showPage(currentPage + 1, 'right');
+          else showPage(currentPage - 1, 'left');
+        }
+      }, { passive: true });
+    }
   }
 
 
@@ -316,9 +336,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const pwsDotEls  = document.querySelectorAll('.pws-dot');
 
   if (pwsTrack && pwsPrev && pwsNext) {
-    const CARDS_VISIBLE = 4;
-    const totalCards    = pwsTrack.querySelectorAll('.pws-card').length;
-    let pwsCurrent      = 0;
+    const totalCards = pwsTrack.querySelectorAll('.pws-card').length;
+    let pwsCurrent = 0;
+
+    const getCardsVisible = () => {
+      if (window.innerWidth <= 425) return 1;
+      if (window.innerWidth <= 768) return 2;
+      if (window.innerWidth <= 1024) return 3;
+      return 4;
+    };
 
     const getPwsCardWidth = () => {
       const card = pwsTrack.querySelector('.pws-card');
@@ -328,7 +354,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const movePws = (index) => {
-      pwsCurrent = Math.max(0, Math.min(index, totalCards - CARDS_VISIBLE));
+      const cardsVisible = getCardsVisible();
+      const maxIndex = Math.max(0, totalCards - cardsVisible);
+      pwsCurrent = Math.max(0, Math.min(index, maxIndex));
       const offset = pwsCurrent * getPwsCardWidth();
       pwsTrack.style.transform = `translateX(-${offset}px)`;
 
@@ -338,13 +366,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     pwsNext.addEventListener('click', () => {
-      movePws(pwsCurrent < totalCards - CARDS_VISIBLE ? pwsCurrent + 1 : 0);
+      const cardsVisible = getCardsVisible();
+      const maxIndex = Math.max(0, totalCards - cardsVisible);
+      movePws(pwsCurrent < maxIndex ? pwsCurrent + 1 : 0);
       pwsNext.classList.add('arrow-active');
       pwsPrev.classList.remove('arrow-active');
     });
 
     pwsPrev.addEventListener('click', () => {
-      movePws(pwsCurrent > 0 ? pwsCurrent - 1 : totalCards - CARDS_VISIBLE);
+      const cardsVisible = getCardsVisible();
+      const maxIndex = Math.max(0, totalCards - cardsVisible);
+      movePws(pwsCurrent > 0 ? pwsCurrent - 1 : maxIndex);
       pwsPrev.classList.add('arrow-active');
       pwsNext.classList.remove('arrow-active');
     });
