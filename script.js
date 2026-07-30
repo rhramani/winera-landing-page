@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Google Sheet Integration URL (Replace with your deployed Apps Script Web App URL)
   const GOOGLE_SHEET_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbxsd1UR8cKNuNdEIEBKIX0ZF7-Mz3buzaKAzaG0tu-S-d1qIsVq7OEyAgouAxt6fL-z/exec";
+    "https://script.google.com/macros/s/AKfycbxF16x1hcICz5VAV7wwuva-SKRZhInDH1l1EjT1zcpHChZ5tSffZeuKprkX2idV4_iMJA/exec";
 
   // Form Submit Handler (Redirect to WhatsApp & Save to Google Sheet)
   if (leadForm) {
@@ -184,12 +184,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const whatsappUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
 
+      // Show inline success message
+      if (formSuccessMsg) {
+        leadForm.style.display = "none";
+        formSuccessMsg.style.display = "flex";
+      }
+
+      // Reset form
+      leadForm.reset();
+
       // Open WhatsApp in a new tab
       window.open(whatsappUrl, "_blank");
 
-      // Reset form and close modal
-      leadForm.reset();
-      closeModal();
+      // Auto close modal after 3 seconds
+      setTimeout(() => {
+        closeModal();
+      }, 3000);
     });
   }
 
