@@ -449,8 +449,15 @@ img {
    STATISTICS & TRUST BAR ("Why owners trust us")
    ========================================================================== */
 .stats-section {
-  padding: 60px 0 80px 0;
+  padding: 40px 0 90px 0;
+  margin-top: 0;
+  position: relative;
+  z-index: 6;
   background: #FFFFFF;
+}
+
+.stats-section .section-header-centered {
+  margin-bottom: 40px;
 }
 
 .section-header-centered {
@@ -568,13 +575,13 @@ img {
 }
 
 .certifications-bar {
-  margin-top: 65px;
+  margin-top: 90px;
   width: 100vw;
   position: relative;
   left: 50%;
   transform: translateX(-50%);
   background: transparent;
-  padding: 20px 0;
+  padding: 0;
   box-shadow: none;
   overflow: hidden;
 }
@@ -645,7 +652,7 @@ img {
    FRUSTRATIONS SECTION 
    ========================================================================== */
 .frustrations-section {
-  padding: 85px 0 210px 0;
+  padding: 0 0 280px 0;
   background-color: #FFFFFF;
 }
 
@@ -1117,7 +1124,7 @@ img {
    WHAT WE BUILD CAROUSEL
    ========================================================================== */
 .gallery-section {
-  padding: 80px 0 90px 0;
+  padding: 65px 0 65px 0;
   background-color: #FFFFFF;
   position: relative;
 }
@@ -1136,17 +1143,21 @@ img {
   background-size: 100% 100%;
 }
 
+.gallery-section .section-header-centered {
+  margin-bottom: 30px;
+}
+
 .gallery-carousel-wrapper {
   position: relative;
   display: block;
   width: 100%;
-  margin-top: 48px;
+  margin-top: 0;
 }
 
 .gallery-container {
   overflow: hidden;
   width: 100%;
-  padding: 20px 0 35px 0;
+  padding: 10px 0 0 0;
   position: relative;
 }
 
@@ -1250,7 +1261,7 @@ img {
    7-STEP PROCESS GRID
    ========================================================================== */
 .process-section {
-  padding: 100px 0;
+  padding: 65px 0 65px 0;
 }
 
 .process-vector-underline {
@@ -1396,13 +1407,13 @@ img {
    UNDER ONE ROOF SECTION
    ========================================================================== */
 .roof-section {
-  padding: 90px 0 110px 0;
+  padding: 65px 0 65px 0;
   background-color: #FFFFFF;
 }
 
 .roof-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 45px;
 }
 
 .roof-vector-underline {
@@ -1570,7 +1581,7 @@ img {
    TESTIMONIAL SECTION
    ========================================================================== */
 .testimonial-section {
-  padding: 100px 0 80px;
+  padding: 65px 0 50px;
   background: #FFFFFF;
   position: relative;
 }
@@ -1595,18 +1606,22 @@ img {
   background-size: 100% 100%;
 }
 
+.testimonial-section .section-header-centered {
+  margin-bottom: 20px;
+}
+
 /* Slider wrapper: houses left arrow, grid, right arrow in a row */
 .testimonial-slider-wrapper {
   position: relative;
   width: 100%;
-  margin-top: 30px;
+  margin-top: 0;
   display: block;
 }
 
 .testimonial-track-viewport {
   overflow: hidden;
   width: 100%;
-  padding: 40px 0 95px 0;
+  padding: 15px 0 70px 0;
   position: relative;
 }
 
@@ -1853,7 +1868,7 @@ img {
 .products-section-inner {
   position: relative;
   z-index: 1;
-  padding: 100px 0 80px;
+  padding: 125px 0 130px;
   flex: 1;
 }
 
@@ -1882,7 +1897,7 @@ img {
 .pws-carousel-wrapper {
   display: block;
   width: 100%;
-  margin-top: 48px;
+  margin-top: 40px;
   padding: 0;
   position: relative;
 }
@@ -1890,7 +1905,7 @@ img {
 .pws-track-viewport {
   overflow: hidden;
   width: 100%;
-  padding: 28px 0 45px 0;
+  padding: 28px 0 85px 0;
   position: relative;
 }
 
@@ -1927,16 +1942,7 @@ img {
 
 /* Small dot pill above top right of card */
 .pws-card-dot-btn {
-  width: 39px;
-  height: 39px;
-  margin-bottom: -19.5px;
-  margin-right: 16px;
-  z-index: 2;
-  align-self: flex-end;
-  display: block;
-  border-radius: 50%;
-  box-shadow: 0px 4px 14px rgba(24, 168, 229, 0.45);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: none !important;
 }
 
 .pws-card:hover .pws-card-dot-btn {
@@ -2055,7 +2061,7 @@ img {
    11. FREQUENTLY ASKED QUESTIONS
    ========================================================================== */
 .faq-section {
-  padding: 90px 0;
+  padding: 110px 0 65px 0;
   position: relative;
   overflow: hidden;
 }
@@ -2869,8 +2875,10 @@ img {
 
 
   /* Globals */
-  .stats-section { padding: 48px 0 60px; }
-  .section-header-centered { margin-bottom: 36px; }
+  .stats-section { padding: 45px 0 45px; margin-top: 0; }
+  .stats-section .section-header-centered { margin-bottom: 28px; }
+  .section-header-centered { margin-bottom: 28px; }
+  .certifications-bar { margin-top: 45px; padding: 0; }
   .section-title-lg {
     font-size: 32px;
     line-height: 38px;
@@ -2897,7 +2905,7 @@ img {
   }
 
   /* Frustrations */
-  .frustrations-section { padding: 60px 0 100px; }
+  .frustrations-section { padding: 0 0 100px; }
   .frustrations-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -2912,19 +2920,19 @@ img {
   .frustration-main-subtitle {
     font-size: 16px;
     line-height: 24px;
-    margin-bottom: 36px;
+    margin-bottom: 28px;
   }
   .frustration-item-title { font-size: 19px; line-height: 24px; }
   .frustration-item-desc { font-size: 16px; line-height: 22px; }
 
   /* Fail By Design (Tablet padding adjust) */
-  .fail-by-design-section { padding: 50px 0 60px; }
+  .fail-by-design-section { padding: 45px 0 45px; }
   .fail-design-wave-top,
   .fail-design-wave-bottom { height: 80px; }
 
 
   /* Process 1-col */
-  .process-section { padding: 60px 0; }
+  .process-section { padding: 45px 0 45px; }
   .process-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -2951,7 +2959,8 @@ img {
   .process-card-desc { font-size: 14.5px; line-height: 20px; max-width: 100%; }
 
   /* Roof */
-  .roof-section { padding: 60px 0 80px; }
+  .roof-section { padding: 45px 0 45px; }
+  .roof-header { margin-bottom: 30px; }
   .roof-grid { grid-template-columns: 1fr; gap: 40px; }
   .roof-media-box {
     width: 100%;
@@ -2969,12 +2978,12 @@ img {
   .roof-exp-badge .badge-num { font-size: 26px; }
 
   /* Testimonials */
-  .testimonial-section { padding: 60px 0; }
+  .testimonial-section { padding: 45px 0 35px; }
   .testimonial-slider-wrapper {
-    margin-top: 30px;
+    margin-top: 0;
   }
   .testimonial-track-viewport {
-    padding: 30px 0 70px 0;
+    padding: 15px 0 55px 0;
   }
   .testimonial-card-wrapper {
     flex: 0 0 310px;
@@ -2994,13 +3003,15 @@ img {
     margin-top: 10px;
   }
 
-  /* Gallery & Products */
-  .gallery-section { padding: 60px 0 70px; }
+  /* Gallery & Products & FAQ */
+  .gallery-section { padding: 45px 0 45px; }
   .products-section { min-height: unset; }
-  .products-section-inner { padding: 70px 0 60px; }
+  .products-section-inner { padding: 85px 0 90px; }
   .pws-heading { font-size: 32px; }
-  .pws-carousel-wrapper { margin-top: 36px; }
+  .pws-carousel-wrapper { margin-top: 28px; }
+  .pws-track-viewport { padding: 20px 0 60px 0; }
   .pws-card-img-wrap { height: 320px; }
+  .faq-section { padding: 75px 0 45px; }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
