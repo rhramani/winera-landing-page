@@ -18,14 +18,15 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&display=swap"></noscript>
 
-  <!-- Performance Optimization: Stylesheet Preload -->
-  <link rel="preload" href="styles.css" as="style">
-  <link rel="stylesheet" href="styles.css">
+  <!-- Performance Optimization: Non-blocking Stylesheet -->
+  <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
 
-  <!-- Performance Optimization: Preload Above-the-Fold Hero & Header Images -->
-  <link rel="preload" as="image" href="images/Hero imges.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="image" href="images/0bfba8adb8e694037aa69dc7ae506fca57104f46.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="image" href="images/logo for light background.webp" type="image/webp" fetchpriority="high">
+  <!-- Performance Optimization: Mobile-Responsive Image Preloads -->
+  <link rel="preload" as="image" href="images/Hero imges-mobile.webp" type="image/webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/Hero imges.webp" type="image/webp" media="(min-width: 601px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/0bfba8adb8e694037aa69dc7ae506fca57104f46-mobile.webp" type="image/webp" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/logo for light background-mobile.webp" type="image/webp" media="(max-width: 600px)" fetchpriority="high">
 
   <!-- Open Graph / Facebook / WhatsApp Social Preview -->
   <meta property="og:type" content="website">
@@ -84,6 +85,9 @@
     function gtag(){dataLayer.push(arguments);}
     
     function initAnalytics() {
+      if (window._analyticsStarted) return;
+      window._analyticsStarted = true;
+
       var gtmScript = document.createElement('script');
       gtmScript.async = true;
       gtmScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-G9NLMCNTRR';
@@ -106,16 +110,20 @@
       }
     }
 
+    function triggerAnalytics() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() { setTimeout(initAnalytics, 2500); });
+      } else {
+        setTimeout(initAnalytics, 3000);
+      }
+    }
+
+    window.addEventListener('scroll', triggerAnalytics, { passive: true, once: true });
+    window.addEventListener('touchstart', triggerAnalytics, { passive: true, once: true });
     if (document.readyState === 'complete') {
-      setTimeout(initAnalytics, 1500);
+      triggerAnalytics();
     } else {
-      window.addEventListener('load', function() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(function() { setTimeout(initAnalytics, 1000); });
-        } else {
-          setTimeout(initAnalytics, 1500);
-        }
-      });
+      window.addEventListener('load', triggerAnalytics);
     }
   </script>
 </head>
@@ -127,7 +135,10 @@
   <header class="site-header" id="header">
     <div class="container header-container">
       <a href="#" class="logo-wrapper" aria-label="Winera International Home">
-        <img loading="eager" fetchpriority="high" decoding="async" width="554" height="217" src="images/logo for light background.webp" alt="Winera International Logo">
+        <picture>
+          <source media="(max-width: 600px)" srcset="images/logo for light background-mobile.webp" type="image/webp">
+          <img loading="eager" fetchpriority="high" decoding="async" width="554" height="217" src="images/logo for light background.webp" alt="Winera International Logo">
+        </picture>
       </a>
 
       <div class="header-actions">
@@ -150,11 +161,17 @@
       <!-- Hero Top Media Container (Banner BG + Toy Blocks + Bottom Wave) -->
       <div class="hero-media-container">
         <!-- Hero Main Banner Background -->
-        <img fetchpriority="high" decoding="async" width="1672" height="941" src="images/Hero imges.webp" alt="Indoor Kids Play Area" class="hero-banner-bg">
+        <picture>
+          <source media="(max-width: 600px)" srcset="images/Hero imges-mobile.webp" type="image/webp">
+          <img fetchpriority="high" decoding="async" width="1672" height="941" src="images/Hero imges.webp" alt="Indoor Kids Play Area" class="hero-banner-bg">
+        </picture>
 
         <!-- Wooden Toy Blocks Image (Positioned inside white curve) -->
         <div class="hero-toys-box">
-          <img loading="eager" fetchpriority="high" decoding="async" width="577" height="433" src="images/0bfba8adb8e694037aa69dc7ae506fca57104f46.webp" alt="Kids Wooden Toy Blocks" class="hero-toys-img">
+          <picture>
+            <source media="(max-width: 600px)" srcset="images/0bfba8adb8e694037aa69dc7ae506fca57104f46-mobile.webp" type="image/webp">
+            <img loading="eager" fetchpriority="high" decoding="async" width="577" height="433" src="images/0bfba8adb8e694037aa69dc7ae506fca57104f46.webp" alt="Kids Wooden Toy Blocks" class="hero-toys-img">
+          </picture>
         </div>
 
         <!-- Hero Bottom Vector Wave -->
