@@ -302,7 +302,7 @@ img {
 .hero-toys-box {
   position: absolute;
   left: -6.8%;
-  bottom: 2.5%;
+  bottom: 7.5%;
   width: 31%;
   pointer-events: none;
   z-index: 4;
@@ -364,7 +364,7 @@ img {
   }
   .hero-toys-box {
     left: -130px;
-    bottom: 2.5%;
+    bottom: 70px;
     top: auto;
     width: 590px;
     height: auto;
@@ -2810,7 +2810,7 @@ img {
     display: block;
     position: absolute;
     left: -4%;
-    bottom: 2.5%;
+    bottom: 6.5%;
     width: 38%;
     pointer-events: none;
     z-index: 4;
