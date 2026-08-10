@@ -1250,9 +1250,9 @@
       </div>
 
       <form class="modal-form" id="leadForm">
-        <input type="text" class="form-input" id="leadName" name="name" placeholder="Name *" required>
-        <input type="tel" class="form-input" id="leadWhatsapp" name="whatsapp" placeholder="WhatsApp Number *" required>
-        <input type="text" class="form-input" id="leadCity" name="city" placeholder="City">
+        <input type="text" class="form-input" id="leadName" name="name" placeholder="Name *" pattern="[A-Za-z\s]+" title="Please enter letters only" required>
+        <input type="tel" class="form-input" id="leadWhatsapp" name="whatsapp" placeholder="10-Digit WhatsApp Number *" pattern="[0-9]{10}" maxlength="10" minlength="10" inputmode="numeric" title="Please enter a 10-digit mobile number" required>
+        <input type="text" class="form-input" id="leadCity" name="city" placeholder="City *" pattern="[A-Za-z\s]+" title="Please enter letters only" required>
         <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">
           Book My Free Consultation
         </button>

@@ -65,6 +65,28 @@ closeModal();
 }
 });
 const GOOGLE_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxF16x1hcICz5VAV7wwuva-SKRZhInDH1l1EjT1zcpHChZ5tSffZeuKprkX2idV4_iMJA/exec";
+
+const nameInputEl = document.getElementById("leadName");
+if (nameInputEl) {
+  nameInputEl.addEventListener("input", () => {
+    nameInputEl.value = nameInputEl.value.replace(/[^a-zA-Z\s]/g, "");
+  });
+}
+
+const whatsappInputEl = document.getElementById("leadWhatsapp");
+if (whatsappInputEl) {
+  whatsappInputEl.addEventListener("input", () => {
+    whatsappInputEl.value = whatsappInputEl.value.replace(/[^0-9]/g, "").slice(0, 10);
+  });
+}
+
+const cityInputEl = document.getElementById("leadCity");
+if (cityInputEl) {
+  cityInputEl.addEventListener("input", () => {
+    cityInputEl.value = cityInputEl.value.replace(/[^a-zA-Z\s]/g, "");
+  });
+}
+
 if (leadForm) {
 leadForm.addEventListener("submit", (e) => {
 e.preventDefault();
@@ -72,8 +94,26 @@ const nameInput = document.getElementById("leadName");
 const whatsappInput = document.getElementById("leadWhatsapp");
 const cityInput = document.getElementById("leadCity");
 const name = nameInput ? nameInput.value.trim() : "";
-const whatsapp = whatsappInput ? whatsappInput.value.trim() : "";
+const whatsappRaw = whatsappInput ? whatsappInput.value.trim() : "";
+const whatsapp = whatsappRaw.replace(/[^0-9]/g, "");
 const city = cityInput ? cityInput.value.trim() : "";
+
+if (!name) {
+if (nameInput) nameInput.focus();
+return;
+}
+
+if (whatsapp.length !== 10) {
+alert("Please enter a valid 10-digit mobile number.");
+if (whatsappInput) whatsappInput.focus();
+return;
+}
+
+if (!city) {
+if (cityInput) cityInput.focus();
+return;
+}
+
 if (GOOGLE_SHEET_SCRIPT_URL) {
 const formData = new FormData();
 formData.append("name", name);
