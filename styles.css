@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&family=Open+Sans:wght@400;600&family=Roboto:wght@400;500;700;800;900&display=swap");
 :root {
   --bg-white: #ffffff;
   --dark-navy: #00202e;
@@ -13,9 +12,9 @@
   --text-dark: #111f29;
   --text-subtle: #777777;
   --danger-red: #ff0004;
-  --font-roboto: "Roboto", sans-serif;
-  --font-montserrat: "Montserrat", sans-serif;
-  --font-inter: "Inter", sans-serif;
+  --font-roboto: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-montserrat: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --section-px: 48px;
 }
 *,

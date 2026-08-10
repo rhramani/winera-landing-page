@@ -6,7 +6,7 @@ header.classList.add("scrolled");
 } else {
 header.classList.remove("scrolled");
 }
-});
+}, { passive: true });
 const faqItems = document.querySelectorAll(".faq-item");
 faqItems.forEach((item) => {
 const questionBtn = item.querySelector(".faq-question");
