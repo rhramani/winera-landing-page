@@ -111,15 +111,19 @@
     }
 
     function triggerAnalytics() {
+      if (window._analyticsStarted) return;
       if ('requestIdleCallback' in window) {
-        requestIdleCallback(function() { setTimeout(initAnalytics, 2500); });
+        requestIdleCallback(function() { setTimeout(initAnalytics, 4000); });
       } else {
-        setTimeout(initAnalytics, 3000);
+        setTimeout(initAnalytics, 5000);
       }
     }
 
-    window.addEventListener('scroll', triggerAnalytics, { passive: true, once: true });
-    window.addEventListener('touchstart', triggerAnalytics, { passive: true, once: true });
+    window.addEventListener('scroll', initAnalytics, { passive: true, once: true });
+    window.addEventListener('touchstart', initAnalytics, { passive: true, once: true });
+    window.addEventListener('mousemove', initAnalytics, { passive: true, once: true });
+    window.addEventListener('click', initAnalytics, { passive: true, once: true });
+
     if (document.readyState === 'complete') {
       triggerAnalytics();
     } else {
