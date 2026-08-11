@@ -132,6 +132,13 @@ content_name: "Consultation Form Submission",
 city: city || "Not Specified",
 });
 }
+if (typeof window.gtag === "function") {
+window.gtag("event", "conversion", {
+send_to: "AW-18360237960/8-plCPKl-9gcEIj_67JE",
+value: 1.0,
+currency: "INR",
+});
+}
 const targetNumber = "919157873576";
 let message = `Hello Winera International,\n\nI would like to book a Free Consultation.\n\n*Name:* ${name}\n*WhatsApp Number:* ${whatsapp}`;
 if (city) {
